@@ -1,19 +1,24 @@
 import React from 'react';
 import { TextInput } from 'react-native';
-
 import { styles } from './BatTextInputStyles';
 
 interface BatTextInputProps {
-  pass:string
+  pass:string;
+  setPass?: (value:string) => void;
 }
 
-export function BatTextInput(props: BatTextInputProps) {
+export function BatTextInput({pass, setPass}: BatTextInputProps) {
   return (
     
-      <TextInput
+  <TextInput
       style={styles.inputer}
-      placeholder='pass'
-      value={props.pass}
+      placeholder='Generated Password'
+      value={pass}
+      onChangeText={setPass}
+      editable={!!setPass}
+      secureTextEntry={false}
+      autoCapitalize='none'
+      autoCorrect={false}
 />
     
   );
